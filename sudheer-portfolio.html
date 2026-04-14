@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudheer Kumar Shrivastava | Senior Full Stack Engineer</title>
+<meta name="description" content="Senior Software Engineer with 7+ years of experience building scalable web applications, SaaS platforms, and enterprise systems using PHP, Laravel, React.js, Node.js.">
+<meta name="keywords" content="PHP Developer, Laravel, React.js, Full Stack Engineer, Node.js, SaaS, Web Development">
+<meta property="og:title" content="Sudheer Kumar Shrivastava | Senior Full Stack Engineer">
+<meta property="og:description" content="Building scalable, high-performance web applications and SaaS platforms for 7+ years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#05060f;--bg2:#0a0c1a;--bg3:#0f1120;
+--surface:#111428;--surface2:#161931;--surface3:#1c203b;
+--border:#ffffff12;--border2:#ffffff20;--border3:#ffffff30;
+--text:#f0f2ff;--text2:#a8b4d8;--text3:#6878a8;
+--accent:#7c6fff;--accent2:#a78bfa;--accent3:#c4b5fd;
+--cyan:#22d3ee;--pink:#f472b6;--green:#34d399;
+--glow:rgba(124,111,255,0.3);--glow2:rgba(34,211,238,0.2);
+--font-display:'Syne',sans-serif;--font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);overflow-x:hidden;line-height:1.6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* SCROLL PROGRESS */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan));z-index:1000;width:0%;transition:width 0.1s}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,6,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  text-decoration:none;
+}
+
+.logo-pill{
+  font-size:0.8rem;
+  font-weight:800;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding:0.35rem 0.7rem;
+  border-radius:999px;
+  background:rgba(15,23,42,0.9);
+  color:#e5f9ff;
+  border:1px solid rgba(94,234,212,0.7);
+  box-shadow:0 0 12px rgba(94,234,212,0.5);
+}
+
+.logo-text{
+  font-size:0.9rem;
+  font-weight:600;
+  letter-spacing:0.05em;
+  color:#e5e7eb;
+  text-transform:uppercase;
+  opacity:0.8;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.5px;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent2)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),#5b21b6);color:#fff;border:none;padding:0.5rem 1.25rem;border-radius:8px;font-family:var(--font-display);font-size:0.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity 0.2s,transform 0.2s}
+.nav-cta:hover{opacity:0.85;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:var(--text);display:block;transition:all 0.3s}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25;animation:float 8s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,var(--accent),transparent);top:-10%;left:-10%;animation-delay:0s}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,var(--cyan),transparent);bottom:-10%;right:-5%;animation-delay:3s}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,var(--pink),transparent);top:30%;right:20%;animation-delay:5s;opacity:0.15}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+/* GRID OVERLAY */
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.4}
+
+.hero-content{position:relative;z-index:1;text-align:center;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,111,255,0.1);border:1px solid rgba(124,111,255,0.3);border-radius:100px;padding:0.4rem 1.2rem;font-size:0.78rem;font-weight:600;color:var(--accent3);letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp 0.6s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0.6)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+
+h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem;animation:fadeUp 0.6s 0.1s ease both}
+.gradient-text{background:linear-gradient(135deg,#fff 0%,var(--accent2) 40%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-tagline{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text2);font-weight:400;max-width:600px;margin:0 auto 2.5rem;animation:fadeUp 0.6s 0.2s ease both;font-family:var(--font-mono);letter-spacing:-0.3px}
+.hero-tagline span{color:var(--cyan)}
+
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#5b21b6);color:#fff;border:none;padding:0.85rem 2rem;border-radius:10px;font-family:var(--font-display);font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 30px var(--glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 50px var(--glow)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border2);padding:0.85rem 2rem;border-radius:10px;font-family:var(--font-display);font-size:0.9rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(124,111,255,0.05)}
+
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;animation:fadeUp 0.6s 0.4s ease both}
+.stat{text-align:center}
+.stat-num{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-label{font-size:0.78rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:0.3rem;font-weight:500}
+
+/* AVATAR BLOCK */
+.avatar-container{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:280px;display:none}
+@media(min-width:1200px){.avatar-container{display:block}}
+.avatar-frame{width:220px;height:220px;margin:0 auto;position:relative}
+.avatar-circle{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--surface2),var(--surface3));border:2px solid rgba(124,111,255,0.4);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 60px var(--glow)}
+.avatar-svg{width:160px;height:160px}
+.floating-tag{position:absolute;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:6px 12px;font-size:0.7rem;font-family:var(--font-mono);color:var(--cyan);white-space:nowrap;animation:floatTag 4s ease-in-out infinite}
+.ft1{top:-10px;right:-20px;animation-delay:0s}
+.ft2{bottom:20px;right:-30px;animation-delay:1.5s}
+.ft3{top:50px;left:-40px;animation-delay:0.8s}
+@keyframes floatTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION LAYOUT */
+section{padding:6rem 2rem;position:relative}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent2)}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem}
+.section-sub{color:var(--text2);font-size:1rem;max-width:600px;margin-bottom:3rem;font-family:var(--font-mono)}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:2px;margin-bottom:1.5rem}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{color:var(--text2);font-size:1rem;line-height:1.8;margin-bottom:1rem;font-family:var(--font-mono)}
+.about-text p span{color:var(--accent2);font-weight:500}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:border-color 0.2s,transform 0.2s}
+.about-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.about-card-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.about-card-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.about-card-val{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+
+/* TECH STACK */
+#skills{background:var(--bg)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:0.75rem}
+.skill-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:0.5rem 1rem;font-size:0.82rem;font-weight:600;color:var(--text2);transition:all 0.2s;cursor:default;font-family:var(--font-mono)}
+.skill-badge:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent2);transform:translateY(-2px);box-shadow:0 4px 20px var(--glow)}
+.skill-badge .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-php{background:#8892be}
+.dot-js{background:#f7df1e}
+.dot-react{background:#61dafb}
+.dot-node{background:#83cd29}
+.dot-css{background:#264de4}
+.dot-db{background:#f29111}
+.dot-api{background:#22d3ee}
+.dot-pay{background:#34d399}
+.dot-ai{background:#f472b6}
+.dot-cloud{background:#ff9900}
+.skills-section-title{font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin:1.5rem 0 0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)}
+.skills-section-title:first-child{margin-top:0}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all 0.3s;position:relative;overflow:hidden;cursor:default}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,111,255,0.05),transparent);opacity:0;transition:opacity 0.3s}
+.project-card:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,111,255,0.15)}
+.project-card:hover::before{opacity:1}
+.project-num{position:absolute;top:1.25rem;right:1.5rem;font-size:2.5rem;font-weight:800;color:var(--border2);font-family:var(--font-mono);line-height:1}
+.project-icon{font-size:1.75rem;margin-bottom:1rem}
+.project-tag{display:inline-block;background:rgba(124,111,255,0.15);color:var(--accent3);border:1px solid rgba(124,111,255,0.25);font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:0.75rem}
+.project-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;color:var(--text)}
+.project-card p{font-size:0.85rem;color:var(--text2);line-height:1.6;font-family:var(--font-mono);margin-bottom:1rem}
+.project-features{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem}
+.project-features li{font-size:0.72rem;font-family:var(--font-mono);background:var(--surface2);border:1px solid var(--border);color:var(--text3);padding:3px 8px;border-radius:5px}
+
+/* EXPERIENCE */
+#experience{background:var(--bg)}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--accent),var(--cyan),transparent)}
+.timeline-item{position:relative;margin-bottom:3rem;padding-left:2rem}
+.timeline-item::before{content:'';position:absolute;left:-2.5rem;top:0.35rem;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--glow);border:2px solid var(--bg)}
+.timeline-period{font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);font-family:var(--font-mono);margin-bottom:0.4rem}
+.timeline-role{font-size:1.2rem;font-weight:700;margin-bottom:0.25rem}
+.timeline-company{font-size:0.9rem;color:var(--accent2);font-weight:600;margin-bottom:0.75rem}
+.timeline-desc{color:var(--text2);font-size:0.88rem;font-family:var(--font-mono);line-height:1.7}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem}
+.timeline-tag{font-size:0.7rem;background:rgba(34,211,238,0.08);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);padding:3px 10px;border-radius:5px;font-family:var(--font-mono)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all 0.3s;position:relative}
+.testi-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.testi-card::before{content:'"';position:absolute;top:1rem;right:1.25rem;font-size:4rem;color:var(--accent);opacity:0.15;line-height:1;font-weight:800}
+.testi-stars{color:#fbbf24;font-size:0.85rem;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{font-size:0.9rem;color:var(--text2);font-family:var(--font-mono);line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;flex-shrink:0}
+.testi-name{font-weight:700;font-size:0.88rem;margin-bottom:2px}
+.testi-loc{font-size:0.75rem;color:var(--text3);font-family:var(--font-mono)}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;text-decoration:none;color:var(--text);transition:all 0.2s}
+.contact-item:hover{border-color:var(--accent2);transform:translateX(4px)}
+.contact-icon{width:40px;height:40px;border-radius:10px;background:rgba(124,111,255,0.1);border:1px solid rgba(124,111,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-label{font-size:0.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:2px}
+.contact-val{font-size:0.9rem;font-weight:600;font-family:var(--font-mono)}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:0.5rem}
+.form-group input,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:var(--font-mono);font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:1rem}
+.footer-text{color:var(--text3);font-size:0.82rem;font-family:var(--font-mono)}
+.footer-socials{display:flex;gap:0.75rem}
+.social-btn{width:38px;height:38px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);text-decoration:none;font-size:1rem;transition:all 0.2s}
+.social-btn:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-2px)}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,6,15,0.98);backdrop-filter:blur(20px);padding:1.5rem 2rem;flex-direction:column;gap:1rem;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  section{padding:4rem 1.25rem}
+}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;transition:opacity 0.5s,visibility 0.5s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-text{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-display)}
+.loader-bar{width:200px;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:2px;animation:load 1.5s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s,transform 0.6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-text">SKS</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="progress-bar"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<a href="#hero" class="nav-logo">
+  <span class="logo-pill">SKS</span>
+  <span class="logo-text">Sudheer Kumar Shrivastava</span>
+</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="mailto:sudheershri007@gmail.com" class="nav-cta">Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Freelance Projects</div>
+    <h1>
+      <span class="gradient-text">Sudheer Kumar</span><br>Shrivastava
+    </h1>
+    <p class="hero-tagline">
+      Senior Software Engineer · <span>7+ Years</span> · Full Stack Developer<br>
+      I build <span>scalable</span>, high-performance web apps & <span>SaaS platforms</span>.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Years Exp.</div></div>
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Projects Built</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Tech Stack</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Integrations</div></div>
+    </div>
+  </div>
+
+  <!-- Floating Developer Avatar -->
+  <div class="avatar-container">
+    <div class="avatar-frame">
+      <div class="avatar-circle">
+        <svg class="avatar-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Developer silhouette -->
+          <circle cx="80" cy="55" r="28" fill="#1c203b" stroke="#7c6fff" stroke-width="2"/>
+          <circle cx="80" cy="55" r="22" fill="#2a2f52"/>
+          <!-- Face -->
+          <ellipse cx="72" cy="52" rx="4" ry="5" fill="#7c6fff" opacity="0.8"/>
+          <ellipse cx="88" cy="52" rx="4" ry="5" fill="#7c6fff" opacity="0.8"/>
+          <path d="M73 62 Q80 68 87 62" stroke="#7c6fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Body -->
+          <path d="M45 120 Q45 90 80 90 Q115 90 115 120" fill="#1c203b" stroke="#7c6fff" stroke-width="1.5"/>
+          <!-- Laptop -->
+          <rect x="52" y="105" width="56" height="35" rx="4" fill="#111428" stroke="#22d3ee" stroke-width="1.5"/>
+          <rect x="55" y="108" width="50" height="28" rx="2" fill="#0a0c1a"/>
+          <!-- Code lines on screen -->
+          <rect x="58" y="112" width="20" height="2" rx="1" fill="#7c6fff" opacity="0.8"/>
+          <rect x="58" y="117" width="35" height="2" rx="1" fill="#22d3ee" opacity="0.6"/>
+          <rect x="58" y="122" width="15" height="2" rx="1" fill="#f472b6" opacity="0.7"/>
+          <rect x="58" y="127" width="30" height="2" rx="1" fill="#34d399" opacity="0.6"/>
+          <rect x="58" y="132" width="22" height="2" rx="1" fill="#7c6fff" opacity="0.5"/>
+          <!-- Laptop base -->
+          <rect x="46" y="138" width="68" height="5" rx="2.5" fill="#161931" stroke="#22d3ee" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="floating-tag ft1">&lt;/React.js&gt;</div>
+      <div class="floating-tag ft2">{ Laravel }</div>
+      <div class="floating-tag ft3">$ node app.js</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-label">About Me</div>
+        <h2>Crafting Digital <span class="gradient-text">Experiences</span></h2>
+        <div class="divider"></div>
+        <div class="about-text">
+          <p>Senior Software Engineer with <span>7+ years</span> of experience building scalable web applications and enterprise-grade SaaS platforms. I specialize in full-stack development using <span>PHP, Laravel, React.js</span>, and <span>Node.js</span>.</p>
+          <p>My expertise spans <span>backend architecture</span>, RESTful API design, complex third-party integrations, payment gateway implementations, and <span>performance optimization</span> across high-traffic production environments.</p>
+          <p>I've delivered solutions across <span>finance, SaaS, e-commerce, healthcare,</span> and <span>automation</span> domains — designing systems that scale and codebases that last. Currently freelancing and open to high-impact engagements.</p>
+        </div>
+      </div>
+      <div class="about-cards reveal reveal-delay-1">
+        <div class="about-card"><div class="about-card-icon">🚀</div><div class="about-card-val">7+</div><div class="about-card-label">Years Active</div></div>
+        <div class="about-card"><div class="about-card-icon">💻</div><div class="about-card-val">50+</div><div class="about-card-label">Projects</div></div>
+        <div class="about-card"><div class="about-card-icon">🔗</div><div class="about-card-val">10+</div><div class="about-card-label">Integrations</div></div>
+        <div class="about-card"><div class="about-card-icon">⭐</div><div class="about-card-val">100%</div><div class="about-card-label">Client Focus</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Tech Stack</div>
+      <h2>Tools & <span class="gradient-text">Technologies</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Technologies I've mastered over 7+ years of professional development.</p>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="skills-section-title">Backend Development</div>
+      <div class="skills-grid">
+        <span class="skill-badge"><span class="dot dot-php"></span>PHP</span>
+        <span class="skill-badge"><span class="dot dot-php"></span>Core PHP</span>
+        <span class="skill-badge"><span class="dot dot-php"></span>CodeIgniter</span>
+        <span class="skill-badge"><span class="dot dot-php"></span>Laravel 8–13</span>
+        <span class="skill-badge"><span class="dot dot-node"></span>Node.js</span>
+        <span class="skill-badge"><span class="dot dot-node"></span>Express.js</span>
+      </div>
+
+      <div class="skills-section-title">Frontend Development</div>
+      <div class="skills-grid">
+        <span class="skill-badge"><span class="dot dot-react"></span>React.js</span>
+        <span class="skill-badge"><span class="dot dot-js"></span>JavaScript ES6+</span>
+        <span class="skill-badge"><span class="dot dot-js"></span>jQuery</span>
+        <span class="skill-badge"><span class="dot dot-js"></span>AJAX</span>
+        <span class="skill-badge"><span class="dot dot-css"></span>HTML5 / CSS3</span>
+        <span class="skill-badge"><span class="dot dot-css"></span>Bootstrap</span>
+        <span class="skill-badge"><span class="dot dot-css"></span>Tailwind CSS</span>
+      </div>
+
+      <div class="skills-section-title">Databases & Cloud</div>
+      <div class="skills-grid">
+        <span class="skill-badge"><span class="dot dot-db"></span>MySQL</span>
+        <span class="skill-badge"><span class="dot dot-db"></span>PostgreSQL</span>
+        <span class="skill-badge"><span class="dot dot-db"></span>MongoDB</span>
+        <span class="skill-badge"><span class="dot dot-db"></span>Redis</span>
+        <span class="skill-badge"><span class="dot dot-cloud"></span>AWS</span>
+        <span class="skill-badge"><span class="dot dot-cloud"></span>GitHub / GitLab</span>
+      </div>
+
+      <div class="skills-section-title">APIs & Integrations</div>
+      <div class="skills-grid">
+        <span class="skill-badge"><span class="dot dot-api"></span>REST API</span>
+        <span class="skill-badge"><span class="dot dot-api"></span>Third-party APIs</span>
+        <span class="skill-badge"><span class="dot dot-ai"></span>OpenAI API</span>
+        <span class="skill-badge"><span class="dot dot-ai"></span>AI Tools</span>
+        <span class="skill-badge"><span class="dot dot-api"></span>SMS APIs</span>
+      </div>
+
+      <div class="skills-section-title">Payment Gateways</div>
+      <div class="skills-grid">
+        <span class="skill-badge"><span class="dot dot-pay"></span>Stripe</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>Razorpay</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>Paytm</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>PhonePe</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>Cashfree</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>CCAvenue</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>Coinbase</span>
+        <span class="skill-badge"><span class="dot dot-pay"></span>Paystack</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Portfolio</div>
+      <h2>Featured <span class="gradient-text">Projects</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Production-grade systems I've architected and shipped across diverse domains.</p>
+    </div>
+    <div class="projects-grid reveal reveal-delay-1">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-icon">🎬</div>
+        <span class="project-tag">SaaS · AI</span>
+        <h3>Auto Caption SaaS Platform</h3>
+        <p>An AI-powered video captioning platform that automatically generates multilingual subtitles. Leverages OpenAI Whisper and custom ML pipelines to transcribe speech, then syncs captions using a React-based visual timeline editor. Features a subscription billing engine with plan tiers and usage metering.</p>
+        <ul class="project-features">
+          <li>OpenAI + Python</li><li>React Timeline Editor</li><li>Multilingual Subtitles</li><li>Stripe Billing</li><li>SaaS Model</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-icon">🏦</div>
+        <span class="project-tag">Fintech · Enterprise</span>
+        <h3>Loan Management System</h3>
+        <p>A comprehensive fintech platform managing the full loan lifecycle — from application and KYC verification through disbursement, EMI scheduling, and closure. Role-based access for Users, Agents, and Admins. Automated interest, penalty, and due-date calculations with a real-time dashboard for portfolio health monitoring.</p>
+        <ul class="project-features">
+          <li>Role-Based Access</li><li>EMI Automation</li><li>REST APIs</li><li>Laravel</li><li>MySQL</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-icon">📱</div>
+        <span class="project-tag">SaaS · Telecom</span>
+        <h3>SMS SaaS Platform</h3>
+        <p>A high-throughput bulk messaging platform supporting millions of SMS sends per day. Built a multi-provider routing engine that selects the optimal gateway based on cost, delivery rate, and geography. Includes a campaign builder, delivery analytics dashboard, API access for developers, and credit wallet system.</p>
+        <ul class="project-features">
+          <li>Bulk SMS Engine</li><li>PostgreSQL</li><li>API Access</li><li>Multi-Provider</li><li>Analytics</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-icon">🎪</div>
+        <span class="project-tag">Event · Fintech</span>
+        <h3>Event Management System</h3>
+        <p>A full-lifecycle event orchestration platform with three-tiered roles: Admin, Agent, and Volunteer. Handles task assignment, real-time attendance tracking, and automated payment distribution to team members post-event. Integrates Razorpay for ticket sales and smart payouts, with detailed financial reporting.</p>
+        <ul class="project-features">
+          <li>Role-Based</li><li>Razorpay</li><li>Task Management</li><li>Payment Distribution</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-icon">🛒</div>
+        <span class="project-tag">E-Commerce · Multi-vendor</span>
+        <h3>Ecommerce Multivendor Platform</h3>
+        <p>A scalable multi-vendor marketplace where independent sellers manage their own storefronts, inventory, and orders. Features automated commission splits, vendor analytics, dispute resolution workflows, and seamless payment gateway integration with real-time order tracking and customer notification systems.</p>
+        <ul class="project-features">
+          <li>Multi-Vendor</li><li>Commission Engine</li><li>Inventory Management</li><li>Payment Gateway</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-icon">🥦</div>
+        <span class="project-tag">E-Commerce · Hyperlocal</span>
+        <h3>Grocery Store System</h3>
+        <p>A hyperlocal grocery delivery platform with real-time inventory sync across multiple store branches. Customers can schedule deliveries, set recurring orders, and track delivery personnel live. Admin panel handles dynamic pricing, discount campaigns, stock alerts, and driver assignment algorithms.</p>
+        <ul class="project-features">
+          <li>Real-time Inventory</li><li>Live Tracking</li><li>Scheduled Delivery</li><li>Multi-Branch</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">07</div>
+        <div class="project-icon">🌐</div>
+        <span class="project-tag">MLM · E-Commerce</span>
+        <h3>Ecommerce + MLM System</h3>
+        <p>A hybrid platform combining a product storefront with a multi-level marketing engine. Automatically computes downline commissions, manages genealogy trees, handles payout wallets, and tracks recruitment activity. Supports multiple compensation plan types with configurable commission matrices and rank progression.</p>
+        <ul class="project-features">
+          <li>MLM Engine</li><li>Commission Tree</li><li>Wallet System</li><li>Rank Progression</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">08</div>
+        <div class="project-icon">🥕</div>
+        <span class="project-tag">Marketplace · B2C</span>
+        <h3>Vegetable Marketplace</h3>
+        <p>A farm-to-consumer marketplace connecting local farmers and wholesalers directly with end customers. Features dynamic pricing based on market rates, bulk order discounts, quality grading, and same-day delivery slot booking. Includes a farmer dashboard for harvest tracking and sales analytics.</p>
+        <ul class="project-features">
+          <li>Dynamic Pricing</li><li>Farmer Dashboard</li><li>Slot Booking</li><li>Bulk Orders</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">09</div>
+        <div class="project-icon">🏥</div>
+        <span class="project-tag">Healthcare · Enterprise</span>
+        <h3>Hospital Management System</h3>
+        <p>An end-to-end hospital operations platform handling OPD/IPD management, doctor scheduling, patient records (EMR), pharmacy inventory, lab reports, and billing. Features insurance claim processing, bed management, appointment booking, and a patient portal for accessing medical history and invoices.</p>
+        <ul class="project-features">
+          <li>EMR / EHR</li><li>OPD & IPD</li><li>Pharmacy Module</li><li>Insurance Billing</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">10</div>
+        <div class="project-icon">🎓</div>
+        <span class="project-tag">EdTech · Institution</span>
+        <h3>School Management System</h3>
+        <p>A comprehensive school ERP covering student enrollment, timetable generation, attendance tracking, grade management, and fee collection. Includes separate portals for parents, teachers, and admins. Automated report card generation, exam scheduling, bus tracking, and a notification system for real-time communication.</p>
+        <ul class="project-features">
+          <li>Student ERP</li><li>Fee Collection</li><li>Parent Portal</li><li>Attendance Tracking</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Career</div>
+      <h2>Work <span class="gradient-text">Experience</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">7+ years of engineering experience across product companies and agencies.</p>
+    </div>
+    <div class="timeline reveal reveal-delay-1">
+
+      <div class="timeline-item">
+        <div class="timeline-period">May 2025 – Oct 2025</div>
+        <div class="timeline-role">Senior Software Engineer</div>
+        <div class="timeline-company">Tieto Evry (Freelance / Contract)</div>
+        <div class="timeline-desc">Leading development of scalable backend services and microservices architecture. Responsible for critical production system performance tuning, API design and documentation, cross-team technical collaboration, and implementing CI/CD pipelines. Spearheaded integration of AI-powered features into existing product workflows.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Laravel</span>
+          <span class="timeline-tag">React.js</span>
+          <span class="timeline-tag">REST APIs</span>
+          <span class="timeline-tag">AI Integration</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2022 – 2024</div>
+        <div class="timeline-role">Senior Software Engineer</div>
+        <div class="timeline-company">Sakha Tech</div>
+        <div class="timeline-desc">Architected and delivered multiple SaaS products from scratch to production. Developed high-performance REST APIs consumed by mobile and web clients. Led a team of 4 developers, conducted code reviews, and established engineering best practices. Reduced API response times by 60% through query optimization and Redis caching strategies.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">PHP / Laravel</span>
+          <span class="timeline-tag">Node.js</span>
+          <span class="timeline-tag">PostgreSQL</span>
+          <span class="timeline-tag">Redis</span>
+          <span class="timeline-tag">Team Lead</span>
+          <span class="timeline-tag">SaaS Architecture</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2017 – 2021</div>
+        <div class="timeline-role">PHP Developer</div>
+        <div class="timeline-company">SMT Group</div>
+        <div class="timeline-desc">Built and maintained large-scale web applications for enterprise clients. Developed custom CMS solutions, e-commerce platforms, and ERP systems using Core PHP and CodeIgniter/Laravel. Integrated 10+ third-party services including multiple payment gateways and SMS providers. Consistently resolved complex production bugs with minimal downtime.</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Core PHP</span>
+          <span class="timeline-tag">CodeIgniter</span>
+          <span class="timeline-tag">Laravel</span>
+          <span class="timeline-tag">MySQL</span>
+          <span class="timeline-tag">jQuery</span>
+          <span class="timeline-tag">Payment Gateways</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Reviews</div>
+      <h2>Client <span class="gradient-text">Testimonials</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Words from clients I've had the pleasure of working with.</p>
+    </div>
+    <div class="testi-grid reveal reveal-delay-1">
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Excellent work, very professional and reliable developer. Delivered everything on time and the code quality was outstanding. Will definitely hire again for future projects.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(124,111,255,0.15);color:var(--accent2)">KN</div>
+          <div>
+            <div class="testi-name">Kusum Nayak</div>
+            <div class="testi-loc">🇮🇳 India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Good work, delivered on time and exceeded expectations. Sudheer has a deep understanding of backend systems and brought smart solutions to complex problems. Highly recommended.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(52,211,153,0.15);color:var(--green)">DA</div>
+          <div>
+            <div class="testi-name">Dale</div>
+            <div class="testi-loc">🇳🇬 Nigeria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Highly skilled developer with great communication. Understood the requirements perfectly and built a robust, scalable solution. The attention to detail and code structure was impressive.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(34,211,238,0.15);color:var(--cyan)">PZ</div>
+          <div>
+            <div class="testi-name">Paul Zack</div>
+            <div class="testi-loc">🇬🇧 United Kingdom</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Very good work and support throughout the project. Sudheer was always responsive, fixed issues quickly, and provided excellent post-launch support. A true professional to work with.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(244,114,182,0.15);color:var(--pink)">PK</div>
+          <div>
+            <div class="testi-name">Praveen Kumar</div>
+            <div class="testi-loc">🇮🇳 India</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Reach Out</div>
+      <h2>Let's <span class="gradient-text">Connect</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Available for freelance projects, contracts, and full-time roles.</p>
+    </div>
+    <div class="contact-grid reveal reveal-delay-1">
+      <div class="contact-info">
+        <a href="mailto:sudheershri007@gmail.com" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-label">Email</div><div class="contact-val">sudheershri007@gmail.com</div></div>
+        </a>
+        <a href="tel:+919009662007" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Phone</div><div class="contact-val">+91 9009662007</div></div>
+        </a>
+        <a href="https://linkedin.com/in/sudheershri/" target="_blank" class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div><div class="contact-label">LinkedIn</div><div class="contact-val">linkedin.com/in/sudheershri</div></div>
+        </a>
+        <a href="https://github.com/sudheershri" target="_blank" class="contact-item">
+          <div class="contact-icon">⌨️</div>
+          <div><div class="contact-label">GitHub</div><div class="contact-val">github.com/sudheershri</div></div>
+        </a>
+        <a href="#" class="contact-item" onclick="handleDownload(event)">
+          <div class="contact-icon">📄</div>
+          <div><div class="contact-label">Resume</div><div class="contact-val">Download CV</div></div>
+        </a>
+      </div>
+
+      <div>
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;text-align:center;display:block">Send Message →</button>
+          <div id="form-msg" style="margin-top:0.75rem;font-size:0.85rem;color:var(--green);font-family:var(--font-mono);display:none">✓ Message sent! I'll get back to you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">© 2025 Sudheer Kumar Shrivastava · Built with ❤️ and a lot of caffeine</div>
+    <div class="footer-socials">
+      <a href="https://github.com/sudheershri" target="_blank" class="social-btn" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/sudheershri/" target="_blank" class="social-btn" title="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:sudheershri007@gmail.com" class="social-btn" title="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},1800)
+})
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('nav-links').classList.toggle('open')
+})
+document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('nav-links').classList.remove('open')
+}))
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+})
+
+// REVEAL ON SCROLL
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1})
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+
+// CONTACT FORM
+function handleSubmit(e){
+  e.preventDefault();
+  const msg=document.getElementById('form-msg');
+  msg.style.display='block';
+  e.target.reset();
+  setTimeout(()=>{msg.style.display='none'},4000)
+}
+
+// RESUME DOWNLOAD
+function handleDownload(e){
+  e.preventDefault();
+  alert('Resume download will be available when you upload your resume file. Replace this handler with an actual file link.')
+}
+</script>
+</body>
+</html>
